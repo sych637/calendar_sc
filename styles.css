@@ -19,6 +19,59 @@
   padding: 0;
 }
 
+.burger-wrap {
+  position: relative;
+}
+
+.burger-btn {
+  padding: 8px 11px;
+  line-height: 1;
+}
+
+.burger-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 235px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 40;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+}
+
+.burger-menu.open {
+  display: flex;
+}
+
+.burger-item {
+  width: 100%;
+  text-align: left;
+  background: var(--surface-2);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.burger-item:hover {
+  border-color: var(--violet-2);
+  background: var(--violet-1-bg);
+}
+
+.burger-hint {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--muted);
+  padding: 2px 4px;
+}
+
+.burger-hint:empty {
+  display: none;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
