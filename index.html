@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Календарь смен</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <div class="period-picker">
+        <select class="month-select" id="monthSelect" aria-label="Месяц">
+          <option value="0">Январь</option>
+          <option value="1">Февраль</option>
+          <option value="2">Март</option>
+          <option value="3">Апрель</option>
+          <option value="4">Май</option>
+          <option value="5">Июнь</option>
+          <option value="6">Июль</option>
+          <option value="7">Август</option>
+          <option value="8">Сентябрь</option>
+          <option value="9">Октябрь</option>
+          <option value="10">Ноябрь</option>
+          <option value="11">Декабрь</option>
+        </select>
+        <input
+          class="year-input"
+          id="yearInput"
+          type="number"
+          min="1970"
+          max="2100"
+          placeholder="Год"
+          aria-label="Год"
+        />
+      </div>
+      <div class="nav-btns">
+        <button id="prevMonthBtn">←</button>
+        <button id="todayBtn">Сегодня</button>
+        <button id="nextMonthBtn">→</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-label">Смен за месяц</div>
+        <div class="stat-value" id="shiftsCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Заметок в месяце</div>
+        <div class="stat-value" id="commentsCount">0</div>
+      </div>
+    </div>
+
+    <div class="schedule-panel">
+      <div class="field">
+        <label for="scheduleSelect">График смен</label>
+        <select id="scheduleSelect">
+          <option value="2/2">2/2 (2 рабочих / 2 выходных)</option>
+          <option value="3/3">3/3 (3 рабочих / 3 выходных)</option>
+          <option value="5/2">5/2 (пн–пт / сб–вс)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="startDateInput">1-й рабочий день</label>
+        <input type="date" id="startDateInput" />
+      </div>
+      <button class="primary" id="applyScheduleBtn">Заполнить месяц</button>
+    </div>
+
+    <div class="calendar-box">
+      <div class="weekdays">
+        <div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </div>
+
+    <div class="status-note" id="storageStatus">Инициализация хранилища...</div>
+  </div>
+
+  <!-- Карточка дня -->
+  <div class="modal-backdrop" id="dayModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="modalDateTitle">Дата</div>
+        <button id="closeModalBtn">✕</button>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="workCheckbox" />
+        <span>Рабочая смена в этот день</span>
+      </label>
+
+      <div class="field">
+        <label for="shadeSelect">Оттенок ячейки</label>
+        <select id="shadeSelect">
+          <option value="main">Фиолетовый базовый</option>
+          <option value="alt">Сиренево-фиолетовый</option>
+          <option value="deep">Тёмно-фиолетовый</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="commentInput">Комментарий ко дню</label>
+        <textarea id="commentInput" rows="3" placeholder="Например: смена с 8:00, взять пропуск..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelModalBtn">Отмена</button>
+        <button class="primary" id="saveDayBtn">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
