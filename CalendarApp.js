@@ -4,6 +4,7 @@ import { DayModal } from "./DayModal.js";
 export class CalendarApp {
   constructor(storageService) {
     this.storage = storageService;
+    this.tg = this.storage.tg || null;
     this.currentDate = new Date();
     this.currentDate.setDate(1);
 
@@ -16,16 +17,87 @@ export class CalendarApp {
     this.startDateInputEl = document.getElementById("startDateInput");
     this.statusEl = document.getElementById("storageStatus");
 
+    this.burgerBtnEl = document.getElementById("burgerBtn");
+    this.burgerMenuEl = document.getElementById("burgerMenu");
+    this.addHomeScreenBtnEl = document.getElementById("addHomeScreenBtn");
+    this.homeScreenHintEl = document.getElementById("homeScreenHint");
+
     this.dayModal = new DayModal((payload) => this.handleDaySave(payload));
   }
 
   init() {
     this.statusEl.textContent = this.storage.getModeDescription();
+    this.initHomeScreenSupport();
     this.bindEvents();
     this.render();
   }
 
+  initHomeScreenSupport() {
+    const canAdd = Boolean(this.tg && typeof this.tg.addToHomeScreen === "function");
+
+    if (!canAdd) {
+      this.homeScreenHintEl.textContent =
+        "Доступно в мобильном Telegram (Android / iOS) с актуальной версией приложения.";
+      return;
+    }
+
+    if (typeof this.tg.checkHomeScreenStatus === "function") {
+      this.tg.checkHomeScreenStatus((status) => {
+        if (status === "added") {
+          this.homeScreenHintEl.textContent = "Ярлык уже добавлен на экран.";
+        } else if (status === "unsupported") {
+          this.homeScreenHintEl.textContent = "На этом устройстве ярлыки не поддерживаются.";
+        } else {
+          this.homeScreenHintEl.textContent = "";
+        }
+      });
+    }
+  }
+
+  toggleBurgerMenu(forceState) {
+    const isOpen = typeof forceState === "boolean"
+      ? forceState
+      : !this.burgerMenuEl.classList.contains("open");
+
+    this.burgerMenuEl.classList.toggle("open", isOpen);
+    this.burgerBtnEl.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  handleAddToHomeScreen() {
+    if (this.tg && typeof this.tg.addToHomeScreen === "function") {
+      this.tg.addToHomeScreen();
+      this.toggleBurgerMenu(false);
+    } else if (this.tg && typeof this.tg.showAlert === "function") {
+      this.tg.showAlert(
+        "Добавление ярлыка на главный экран работает в мобильном клиенте Telegram (Android / iOS)."
+      );
+    } else {
+      alert(
+        "Добавление ярлыка на главный экран работает внутри мобильного Telegram (Android / iOS)."
+      );
+    }
+  }
+
   bindEvents() {
+    this.burgerBtnEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      this.toggleBurgerMenu();
+    });
+
+    this.burgerMenuEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    document.addEventListener("click", () => {
+      if (this.burgerMenuEl.classList.contains("open")) {
+        this.toggleBurgerMenu(false);
+      }
+    });
+
+    this.addHomeScreenBtnEl.addEventListener("click", () => {
+      this.handleAddToHomeScreen();
+    });
+
     this.monthSelectEl.addEventListener("change", () => {
       const newMonth = Number(this.monthSelectEl.value);
       this.currentDate = new Date(this.currentDate.getFullYear(), newMonth, 1);
