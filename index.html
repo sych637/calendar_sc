@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Календарь смен</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div class="app">
@@ -39,6 +39,17 @@
         <button id="prevMonthBtn">←</button>
         <button id="todayBtn">Сегодня</button>
         <button id="nextMonthBtn">→</button>
+        <div class="burger-wrap">
+          <button class="burger-btn" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false">
+            ☰
+          </button>
+          <div class="burger-menu" id="burgerMenu" role="menu">
+            <button class="burger-item" id="addHomeScreenBtn" type="button" role="menuitem">
+              Добавить на домашний экран
+            </button>
+            <div class="burger-hint" id="homeScreenHint"></div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -113,6 +124,6 @@
     </div>
   </div>
 
-  <script type="module" src="main.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
