@@ -654,11 +654,10 @@ export class CalendarApp {
     top.innerHTML = `<span>${day}</span>`;
     cell.appendChild(top);
 
-    const mark = isVacation ? "✈" : (isWorking ? "✓" : "");
-    if (mark) {
+    if (isWorking && !isVacation) {
       const bottom = document.createElement("div");
       bottom.className = "day-mark";
-      bottom.textContent = mark;
+      bottom.textContent = "✓";
       cell.appendChild(bottom);
     }
 
