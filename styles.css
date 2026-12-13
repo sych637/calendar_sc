@@ -520,11 +520,11 @@ textarea:focus {
 /* === Компактные поля времени и даты === */
 
 input[type="time"] {
-  max-width: 130px;
+  max-width: 100px;
 }
 
 input[type="date"] {
-  max-width: 155px;
+  max-width: 130px;
 }
 
 .time-row {
