@@ -21,7 +21,7 @@ export class CalendarApp {
     this.currentDate = new Date();
     this.currentDate.setDate(1);
 
-    this.bindings = {}; // { [colorId]: "Московский 44" }
+    this.bindings = {};
     this.vacationRange = { from: "", to: "" };
     this.editingColorId = null;
 
@@ -308,8 +308,6 @@ export class CalendarApp {
 
   async handleDaySave({ day, w, t, s, e, l, c }) {
     const colorToUse = t === "white" ? "violet" : t;
-    const bindingOk = await this.syncBinding(colorToUse, l);
-    if (!bindingOk) return false;
 
     const monthKey = this.formatMonthKey(this.currentDate);
     const currentData = await this.storage.getMonth(monthKey);
@@ -333,7 +331,6 @@ export class CalendarApp {
 
     const ok = await this.storage.saveMonth(monthKey, updatedData);
     if (ok) {
-      this.refreshScheduleColorOptions();
       await this.render();
     }
     return ok;
