@@ -32,26 +32,18 @@ export class DayModal {
     });
   }
 
-  populateColors(currentLocation, selectedColor) {
+  populateColors(selectedColor) {
     const bindings = this.getBindings();
-    const locNorm = (currentLocation || "").trim().toLowerCase();
 
     this.shadeSelectEl.innerHTML = "";
     for (const c of this.colors) {
-      if (c.id === "white") continue; // белый только для отпуска
+      if (c.id === "white") continue;
 
       const boundLoc = bindings[c.id] || "";
-      const boundNorm = boundLoc.trim().toLowerCase();
-      const isOccupiedByOther = Boolean(boundNorm && locNorm && boundNorm !== locNorm);
 
       const opt = document.createElement("option");
       opt.value = c.id;
-      opt.disabled = isOccupiedByOther;
-      opt.textContent = isOccupiedByOther
-        ? `${c.label} (занят: ${boundLoc})`
-        : boundLoc
-          ? `${c.label} — ${boundLoc}`
-          : c.label;
+      opt.textContent = boundLoc ? `${c.label} — ${boundLoc}` : c.label;
 
       this.shadeSelectEl.appendChild(opt);
     }
@@ -78,7 +70,7 @@ export class DayModal {
     this.locationEl.value = loc;
     this.commentInputEl.value = (entry && entry.c) || "";
 
-    this.populateColors(loc, shade);
+    this.populateColors(shade);
     this.modalEl.classList.add("open");
   }
 
