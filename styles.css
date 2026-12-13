@@ -516,3 +516,24 @@ textarea:focus {
   color: var(--muted);
   text-align: center;
 }
+
+/* === Компактные поля времени и даты === */
+
+input[type="time"] {
+  max-width: 130px;
+}
+
+input[type="date"] {
+  max-width: 155px;
+}
+
+.time-row {
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 12px;
+}
+
+.time-row .field {
+  flex: 0 0 auto;
+  min-width: 0;
+}
