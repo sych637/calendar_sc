@@ -313,17 +313,21 @@ textarea:focus {
   box-shadow: inset 0 0 0 1px #e9d5ff;
 }
 
+/* Число дня — всегда вверху, без маркера */
 .day-top {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   font-size: 13px;
   font-weight: 700;
 }
 
-.check-mark {
+/* Маркер (✓ / ✈) — внизу ячейки, чтобы не ломать сетку */
+.day-mark {
+  align-self: flex-end;
   font-size: 12px;
   font-weight: 700;
+  line-height: 1;
+  opacity: 0.95;
 }
 
 .day-sub {
