@@ -213,8 +213,7 @@ button.primary:hover:not(:disabled) {
   color: #ddd6fe;
 }
 
-.panel-row,
-.time-row {
+.panel-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
@@ -519,15 +518,8 @@ textarea:focus {
 
 /* === Компактные поля времени и даты === */
 
-input[type="time"] {
-  max-width: 100px;
-}
-
-input[type="date"] {
-  max-width: 130px;
-}
-
 .time-row {
+  display: grid;
   grid-template-columns: auto auto;
   justify-content: start;
   gap: 12px;
@@ -536,4 +528,31 @@ input[type="date"] {
 .time-row .field {
   flex: 0 0 auto;
   min-width: 0;
+}
+
+.time-row input[type="time"] {
+  width: 100px;
+}
+
+.vacation-panel .panel-row {
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 12px;
+}
+
+.vacation-panel .panel-row .field {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.vacation-panel input[type="date"] {
+  width: 140px;
+}
+
+input[type="time"] {
+  max-width: 100px;
+}
+
+input[type="date"] {
+  max-width: 140px;
 }
