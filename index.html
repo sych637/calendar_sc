@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Календарь смен</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="app">
@@ -35,10 +35,11 @@
           aria-label="Год"
         />
       </div>
+
       <div class="nav-btns">
-        <button id="prevMonthBtn">←</button>
-        <button id="todayBtn">Сегодня</button>
-        <button id="nextMonthBtn">→</button>
+        <button id="prevMonthBtn" type="button">←</button>
+        <button id="todayBtn" type="button">Сегодня</button>
+        <button id="nextMonthBtn" type="button">→</button>
         <div class="burger-wrap">
           <button class="burger-btn" id="burgerBtn" type="button" aria-label="Меню" aria-expanded="false">
             ☰
@@ -64,6 +65,7 @@
       </div>
     </div>
 
+    <!-- Панель графика смен -->
     <div class="schedule-panel">
       <div class="field">
         <label for="scheduleSelect">График смен</label>
@@ -77,9 +79,52 @@
         <label for="startDateInput">1-й рабочий день</label>
         <input type="date" id="startDateInput" />
       </div>
-      <button class="primary" id="applyScheduleBtn">Заполнить месяц</button>
+
+      <div class="panel-row" id="scheduleExtraFields">
+        <div class="field">
+          <label for="scheduleLocationInput">Место работы</label>
+          <input type="text" id="scheduleLocationInput" list="locationsDatalist" placeholder="Например: Московский 44" />
+        </div>
+        <div class="field">
+          <label for="scheduleColorSelect">Цвет графика</label>
+          <select id="scheduleColorSelect"></select>
+        </div>
+      </div>
+
+      <div class="panel-row">
+        <div class="field">
+          <label for="scheduleStartTimeInput">Начало работы</label>
+          <input type="time" id="scheduleStartTimeInput" />
+        </div>
+        <div class="field">
+          <label for="scheduleEndTimeInput">Конец работы</label>
+          <input type="time" id="scheduleEndTimeInput" />
+        </div>
+      </div>
+
+      <button class="primary full-width" id="applyScheduleBtn" type="button">Заполнить месяц</button>
     </div>
 
+    <!-- Панель отпуска -->
+    <div class="vacation-panel">
+      <div class="panel-title">Отпуск (белый цвет)</div>
+      <div class="panel-row">
+        <div class="field">
+          <label for="vacationFromInput">С какого дня</label>
+          <input type="date" id="vacationFromInput" />
+        </div>
+        <div class="field">
+          <label for="vacationToInput">По какой день</label>
+          <input type="date" id="vacationToInput" />
+        </div>
+      </div>
+      <div class="panel-actions">
+        <button type="button" id="clearVacationBtn">Снять отпуск</button>
+        <button class="primary" type="button" id="applyVacationBtn">Отметить отпуск</button>
+      </div>
+    </div>
+
+    <!-- Календарь -->
     <div class="calendar-box">
       <div class="weekdays">
         <div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div>
@@ -87,15 +132,23 @@
       <div class="days-grid" id="daysGrid"></div>
     </div>
 
+    <!-- Сноска с цветами и местами работы -->
+    <div class="legend-box" id="legendBox">
+      <div class="legend-title">Цвета и места работы</div>
+      <div class="legend-list" id="legendList"></div>
+    </div>
+
     <div class="status-note" id="storageStatus">Инициализация хранилища...</div>
   </div>
+
+  <datalist id="locationsDatalist"></datalist>
 
   <!-- Карточка дня -->
   <div class="modal-backdrop" id="dayModal">
     <div class="modal">
       <div class="modal-header">
         <div class="modal-title" id="modalDateTitle">Дата</div>
-        <button id="closeModalBtn">✕</button>
+        <button id="closeModalBtn" type="button">✕</button>
       </div>
 
       <label class="checkbox-row">
@@ -103,27 +156,72 @@
         <span>Рабочая смена в этот день</span>
       </label>
 
-      <div class="field">
-        <label for="shadeSelect">Оттенок ячейки</label>
-        <select id="shadeSelect">
-          <option value="main">Фиолетовый базовый</option>
-          <option value="alt">Сиренево-фиолетовый</option>
-          <option value="deep">Тёмно-фиолетовый</option>
-        </select>
+      <div class="time-row">
+        <div class="field">
+          <label for="startTimeInput">Начало работы</label>
+          <input type="time" id="startTimeInput" />
+        </div>
+        <div class="field">
+          <label for="endTimeInput">Конец работы</label>
+          <input type="time" id="endTimeInput" />
+        </div>
       </div>
 
       <div class="field">
-        <label for="commentInput">Комментарий ко дню</label>
-        <textarea id="commentInput" rows="3" placeholder="Например: смена с 8:00, взять пропуск..."></textarea>
+        <label for="locationInput">Где сегодня смена (место работы)</label>
+        <input type="text" id="locationInput" list="locationsDatalist" placeholder="Например: Московский 44" />
+      </div>
+
+      <div class="field">
+        <label for="shadeSelect">Цвет ячейки</label>
+        <select id="shadeSelect"></select>
+      </div>
+
+      <div class="field">
+        <label for="commentInput">Комментарий / заметка ко дню</label>
+        <textarea id="commentInput" rows="3" placeholder="Заметка видна только при открытии дня..."></textarea>
       </div>
 
       <div class="modal-actions">
-        <button id="cancelModalBtn">Отмена</button>
-        <button class="primary" id="saveDayBtn">Сохранить</button>
+        <button id="cancelModalBtn" type="button">Отмена</button>
+        <button class="primary" id="saveDayBtn" type="button">Сохранить</button>
       </div>
     </div>
   </div>
 
-  <script type="module" src="main.js"></script>
+  <!-- Модалка редактирования привязки цвет <-> место работы -->
+  <div class="modal-backdrop" id="bindingModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="bindingModalTitle">Настройка привязки</div>
+        <button id="closeBindingModalBtn" type="button">✕</button>
+      </div>
+
+      <div class="field">
+        <label for="bindingActionSelect">Что изменить?</label>
+        <select id="bindingActionSelect">
+          <option value="color">Изменить цвет для этого места работы</option>
+          <option value="location">Изменить место работы для этого цвета</option>
+        </select>
+      </div>
+
+      <div class="field" id="bindingColorField">
+        <label for="bindingColorSelect">Новый цвет</label>
+        <select id="bindingColorSelect"></select>
+      </div>
+
+      <div class="field" id="bindingLocationField" style="display: none;">
+        <label for="bindingLocationInput">Новое место работы</label>
+        <input type="text" id="bindingLocationInput" placeholder="Введите место работы" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="cancelBindingModalBtn" type="button">Отмена</button>
+        <button class="primary" id="saveBindingBtn" type="button">Применить</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
 </body>
 </html>
