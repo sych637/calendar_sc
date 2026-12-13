@@ -4,25 +4,47 @@ export class ScheduleGenerator {
     return new Date(y, m - 1, d);
   }
 
-  static generateMonth(year, month, scheduleType, startDateStr, existingMonthData = {}) {
+  static generateMonth(year, month, scheduleType, startDateStr, options = {}, existingMonthData = {}) {
     const updatedData = { ...existingMonthData };
     const startDate = this.parseIsoDate(startDateStr);
     const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const color = options.color && options.color !== "white" ? options.color : "violet";
+    const location = (options.location || "").trim();
+    const startTime = options.startTime || "";
+    const endTime = options.endTime || "";
 
     for (let day = 1; day <= daysInMonth; day++) {
       const targetDate = new Date(year, month, day);
-      const isWork = this.isWorkingDay(targetDate, scheduleType, startDate);
-
       const key = String(day);
-      const existingComment = (updatedData[key] && updatedData[key].c) || "";
-      const existingShade = (updatedData[key] && updatedData[key].t) || "main";
+      const prev = updatedData[key] || {};
+
+      if (prev.v) {
+        continue;
+      }
+
+      const isWork = this.isWorkingDay(targetDate, scheduleType, startDate);
+      const existingComment = prev.c || "";
 
       if (isWork) {
-        updatedData[key] = { w: 1, t: existingShade, c: existingComment };
-      } else if (!existingComment) {
+        updatedData[key] = {
+          w: 1,
+          t: color,
+          l: location,
+          s: startTime || prev.s || "",
+          e: endTime || prev.e || "",
+          c: existingComment
+        };
+      } else if (!existingComment && !prev.s && !prev.e && !prev.l) {
         delete updatedData[key];
       } else {
-        updatedData[key] = { w: 0, t: existingShade, c: existingComment };
+        updatedData[key] = {
+          w: 0,
+          t: prev.t === "white" ? "violet" : (prev.t || "violet"),
+          l: prev.l || "",
+          s: prev.s || "",
+          e: prev.e || "",
+          c: existingComment
+        };
       }
     }
 
