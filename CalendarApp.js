@@ -638,7 +638,7 @@ export class CalendarApp {
     this.renderLegend(data);
   }
 
-  createDayCell(day, isWorking, isVacation, colorId, isToday) {
+  createDayCell(day, entry, isWorking, isVacation, colorId, isToday) {
     const cell = document.createElement("div");
     cell.className = "day-cell";
     if (isToday) cell.classList.add("today");
