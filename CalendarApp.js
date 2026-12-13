@@ -638,7 +638,7 @@ export class CalendarApp {
     this.renderLegend(data);
   }
 
-  createDayCell(day, entry, isWorking, isVacation, colorId, isToday) {
+  createDayCell(day, isWorking, isVacation, colorId, isToday) {
     const cell = document.createElement("div");
     cell.className = "day-cell";
     if (isToday) cell.classList.add("today");
@@ -649,12 +649,19 @@ export class CalendarApp {
       cell.classList.add(`color-${colorId}`);
     }
 
-    const mark = isVacation ? "✈" : (isWorking ? "✓" : "");
     const top = document.createElement("div");
     top.className = "day-top";
-    top.innerHTML = `<span>${day}</span><span class="check-mark">${mark}</span>`;
-
+    top.innerHTML = `<span>${day}</span>`;
     cell.appendChild(top);
+
+    const mark = isVacation ? "✈" : (isWorking ? "✓" : "");
+    if (mark) {
+      const bottom = document.createElement("div");
+      bottom.className = "day-mark";
+      bottom.textContent = mark;
+      cell.appendChild(bottom);
+    }
+
     return cell;
   }
 }
